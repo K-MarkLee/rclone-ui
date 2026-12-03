@@ -99,7 +99,8 @@ function ThemeProvider({ children }: { children: React.ReactNode }) {
             {titleStrip && (
                 <div
                     aria-hidden={true}
-                    className={`fixed inset-x-0 top-0 z-40 h-7 pointer-events-none bg-background dark:bg-[#121212] ${wash}`}
+                    style={{ '--wails-draggable': 'drag' } as CSSProperties}
+                    className={`fixed inset-x-0 top-0 z-40 h-7 bg-background dark:bg-[#121212] ${wash}`}
                 />
             )}
             {children}

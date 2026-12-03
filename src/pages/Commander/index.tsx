@@ -436,7 +436,12 @@ export default function Commander() {
     }
 
     return (
-        <div className="flex flex-col w-screen h-screen overflow-hidden">
+        <div
+            className={cn(
+                'flex flex-col w-screen h-screen overflow-hidden',
+                platform() === 'macos' && 'pt-7'
+            )}
+        >
             <Group orientation="horizontal" className="flex-1 min-h-0">
                 <Panel defaultSize={50} minSize={25}>
                     {panel('left')}

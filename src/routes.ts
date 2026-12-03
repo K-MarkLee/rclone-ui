@@ -35,7 +35,7 @@ export interface RouteDef {
     page: () => Promise<{ default: ComponentType }>
     look?: WindowLook
     form?: 'from-to' | 'one'
-    frame?: 'bare' | 'edge'
+    frame?: 'bare'
     wash?: false
     dev?: true
 }
@@ -101,7 +101,6 @@ export const ROUTES = {
     commander: {
         page: () => import('./pages/Commander'),
         look: { title: t`Commander`, icon: Layout1Icon, tone: 'blue' },
-        frame: 'edge',
     },
     mount: {
         page: () => import('./pages/Mount'),
