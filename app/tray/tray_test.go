@@ -37,17 +37,17 @@ func TestLayout(t *testing.T) {
 		at    int
 	}{
 		{"nothing active", state{},
-			"Open | - | Guide | GitHub | Quit", -1},
+			"Open | - | Settings | Guide | GitHub | Quit", -1},
 		{"only transfers", state{transfers: history},
-			"Open | - | History (2 running · 27%) | - | Guide | GitHub | Quit", 2},
+			"Open | - | History (2 running · 27%) | - | Settings | Guide | GitHub | Quit", 2},
 		{"only mounts", state{running: []Item{mounts}},
-			"Open | - | Mounts (1) ▸ | - | Guide | GitHub | Quit", -1},
+			"Open | - | Mounts (1) ▸ | - | Settings | Guide | GitHub | Quit", -1},
 		{"only serves", state{running: []Item{serves}},
-			"Open | - | Serves (2) ▸ | - | Guide | GitHub | Quit", -1},
+			"Open | - | Serves (2) ▸ | - | Settings | Guide | GitHub | Quit", -1},
 		{"mounts and serves", state{running: []Item{mounts, serves}},
-			"Open | - | Mounts (1) ▸ | Serves (2) ▸ | - | Guide | GitHub | Quit", -1},
+			"Open | - | Mounts (1) ▸ | Serves (2) ▸ | - | Settings | Guide | GitHub | Quit", -1},
 		{"all three", state{transfers: history, running: []Item{mounts, serves}},
-			"Open | - | History (2 running · 27%) | Mounts (1) ▸ | Serves (2) ▸ | - | Guide | GitHub | Quit", 2},
+			"Open | - | History (2 running · 27%) | Mounts (1) ▸ | Serves (2) ▸ | - | Settings | Guide | GitHub | Quit", 2},
 	} {
 		items, at := layout(c.state, Actions{})
 		got := render(items)
@@ -87,7 +87,7 @@ func TestLayoutActions(t *testing.T) {
 		return strings.Join(ran, ",")
 	}
 	items, _ := layout(state{transfers: "History (1 running)"}, a)
-	if got := click(items); got != "open,/history,/guides,github,quit" {
+	if got := click(items); got != "open,/history,/settings,/guides,github,quit" {
 		t.Errorf("the items ran %s", got)
 	}
 	a.Open = nil
