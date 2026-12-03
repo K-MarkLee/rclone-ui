@@ -2461,6 +2461,7 @@ msgid "Set \"metadata\": true to use the metadata mapper"
 msgstr "要使用元数据映射器，请设置 \"metadata\": true"
 
 #: app/launcher/engine/providers/navigation.go
+#: app/tray/tray.go
 #: app/windows/titles.go
 msgid "Settings"
 msgstr "设置"

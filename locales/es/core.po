@@ -2497,6 +2497,7 @@ msgid "Set \"metadata\": true to use the metadata mapper"
 msgstr "Para usar el mapeador de metadatos, pon \"metadata\": true"
 
 #: app/launcher/engine/providers/navigation.go
+#: app/tray/tray.go
 #: app/windows/titles.go
 msgid "Settings"
 msgstr "Configuración"
