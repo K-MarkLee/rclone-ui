@@ -10,6 +10,7 @@ import {
     Pen as PenIcon,
     Repeat as RepeatIcon,
     Search as SearchIcon,
+    XmarkCircle as XmarkCircleIcon,
     Xmark as XmarkIcon,
 } from '@zappicon/react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
@@ -179,6 +180,7 @@ export default function TransfersBar({
     onOpenBatchRename,
     renameDisabledReason,
     renameCount,
+    onClearEnded,
 }: {
     trackedIds: string[]
     isExpanded: boolean
@@ -188,6 +190,8 @@ export default function TransfersBar({
     onOpenBatchRename: () => void
     renameDisabledReason?: string
     renameCount?: number
+    /** Stops showing these ended transfers in the bar. History keeps them. */
+    onClearEnded: (ids: string[]) => void
 }) {
     const [, markTipSeen] = useActivityTipSeen()
     const reduceMotion = useReducedMotion()
@@ -202,6 +206,7 @@ export default function TransfersBar({
     const gone = useGone(trackedIds, trackedQuery.isSuccess ? trackedQuery.data : undefined)
     const isEnded = (id: string) => !!ends[id] || endedByCore.has(id) || gone.has(id)
     const running = trackedIds.filter((id) => !isEnded(id))
+    const endedIds = trackedIds.filter(isEnded)
 
     const progress = useLiveNumbers(running.length > 0)
     const jobs = running.map((id) => progress[id]).filter((job) => job !== undefined)
@@ -344,6 +349,22 @@ export default function TransfersBar({
                 </div>
 
                 <div className="flex items-center gap-0.5 shrink-0">
+                    {endedIds.length > 0 && (
+                        <Tooltip content={t`Clear finished transfers`} {...TIP} closeDelay={0}>
+                            <Button
+                                isIconOnly={true}
+                                size="sm"
+                                variant="light"
+                                radius="md"
+                                aria-label={t`Clear finished transfers`}
+                                onPress={() => onClearEnded(endedIds)}
+                                onClick={(e) => e.stopPropagation()}
+                                className="text-default-600"
+                            >
+                                <XmarkCircleIcon className="size-4" />
+                            </Button>
+                        </Tooltip>
+                    )}
                     <Tooltip content={t`Open History`} {...TIP} closeDelay={0}>
                         <Button
                             isIconOnly={true}

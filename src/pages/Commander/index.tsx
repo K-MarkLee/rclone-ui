@@ -460,6 +460,9 @@ export default function Commander() {
 
             <TransfersBar
                 trackedIds={trackedIds}
+                onClearEnded={(ids) =>
+                    setTrackedIds((prev) => prev.filter((id) => !ids.includes(id)))
+                }
                 isExpanded={memory.barOpen}
                 onExpandedChange={memory.setBarOpen}
                 onOpenCompare={() => {

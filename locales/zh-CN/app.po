@@ -1671,6 +1671,10 @@ msgstr "Claude Desktop、Cursor"
 msgid "Cleanup"
 msgstr "清理"
 
+#: src/pages/Commander/TransfersBar.tsx
+msgid "Clear finished transfers"
+msgstr "清空已完成的传输"
+
 #: src/pages/Wizard/flow.ts
 msgid "Clear out {somewhere}."
 msgstr "清空 {somewhere}。"

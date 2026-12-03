@@ -1671,6 +1671,10 @@ msgstr "Claude Desktop, Cursor"
 msgid "Cleanup"
 msgstr "Cleanup"
 
+#: src/pages/Commander/TransfersBar.tsx
+msgid "Clear finished transfers"
+msgstr "Clear finished transfers"
+
 #: src/pages/Wizard/flow.ts
 msgid "Clear out {somewhere}."
 msgstr "Clear out {somewhere}."

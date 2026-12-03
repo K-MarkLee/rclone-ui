@@ -1669,6 +1669,10 @@ msgstr ""
 msgid "Cleanup"
 msgstr ""
 
+#: src/pages/Commander/TransfersBar.tsx
+msgid "Clear finished transfers"
+msgstr ""
+
 #: src/pages/Wizard/flow.ts
 msgid "Clear out {somewhere}."
 msgstr ""
