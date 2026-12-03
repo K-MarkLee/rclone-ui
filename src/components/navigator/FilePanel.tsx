@@ -783,9 +783,23 @@ function PanelStatusBar({
     const free = remote ? quota?.free : undefined
     const used = quota?.used
     const total = quota?.total
-    const freeText = typeof free === 'number' ? freeWords(free) : null
+    const sized = typeof used === 'number' && typeof total === 'number' && total > 0
+    // A remote with a known size shows it and its use, "10 TB / 2 TB (8 TB free)", so an account
+    // past its quota reads as such. Free space alone can't: backends report it as 0, negative or
+    // 8192 PB. The free space hides in a narrow panel.
+    const freeText =
+        typeof free === 'number' ? (
+            sized ? (
+                <span>
+                    {formatBytes(total)} / {formatBytes(used)}
+                    <span className="hidden @md:inline"> ({freeWords(free)})</span>
+                </span>
+            ) : (
+                freeWords(free)
+            )
+        ) : null
     const meter =
-        freeText !== null && typeof used === 'number' && typeof total === 'number' && total > 0 ? (
+        freeText !== null && sized ? (
             <ToneProgress
                 tone={used / total > 0.9 ? 'red' : 'blue'}
                 value={used / total}

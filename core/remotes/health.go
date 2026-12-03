@@ -240,7 +240,7 @@ func ask(ctx context.Context, name string) (health HealthResult, answered bool) 
 		health = HealthResult{State: HealthOK}
 		if about := f.Features().About; about != nil {
 			if u, err := about(ctx); err == nil {
-				health.About = u
+				health.About = clampFree(u)
 			}
 		}
 		return nil
@@ -253,4 +253,16 @@ func ask(ctx context.Context, name string) (health HealthResult, answered bool) 
 		return faulty(listErr, errs.Errorf("Cannot list: %s", rclone.ErrorOf(listErr)))
 	}
 	return health, true
+}
+
+// clampFree keeps Free between 0 and Total-Used. Many rclone backends work out Free as Total-Used,
+// so an account over its quota reports a negative Free, or the int64 maximum where the math is
+// unsigned (Dropbox, Mega).
+func clampFree(u *Quota) *Quota {
+	if u == nil || u.Free == nil || u.Total == nil || u.Used == nil {
+		return u
+	}
+	free := min(max(*u.Free, 0), max(*u.Total-*u.Used, 0))
+	u.Free = &free
+	return u
 }
